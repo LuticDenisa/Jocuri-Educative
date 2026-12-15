@@ -36,8 +36,8 @@
     const sky = $(`sky-${team}`); const maxX = Math.max(12, sky.clientWidth - 135);
     bug.style.left = `${25 + Math.random() * Math.max(10, maxX - 25)}px`;
     bug.style.top = `${22 + Math.random() * Math.max(8, sky.clientHeight - 160)}px`;
-    let active = false;
-    bug.addEventListener('pointerdown', e => { active = true; bug.classList.add('dragging'); bug.setPointerCapture(e.pointerId); e.preventDefault(); });
+    let active = false, startLeft = 0, startTop = 0;
+    bug.addEventListener('pointerdown', e => { active = true; startLeft = parseFloat(bug.style.left) || 0; startTop = parseFloat(bug.style.top) || 0; bug.classList.add('dragging'); bug.setPointerCapture(e.pointerId); e.preventDefault(); });
     bug.addEventListener('pointermove', e => { if (!active) return; const rect = sky.getBoundingClientRect(); bug.style.left = `${e.clientX - rect.left - bug.offsetWidth/2}px`; bug.style.top = `${e.clientY - rect.top - bug.offsetHeight/2}px`; });
     bug.addEventListener('pointerup', e => {
       if (!active) return; active = false; bug.classList.remove('dragging');
@@ -52,12 +52,9 @@
         bug.remove(); questions[team][index] = makeExpression(); setTimeout(() => dropBug(team, index), 380);
       } else {
         showToast('Mai încearcă! 💪', false);
-        const shake = bug.animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],{duration:280});
-        shake.onfinish = () => {
-          bug.remove();
-          questions[team][index] = makeExpression();
-          dropBug(team, index);
-        };
+        bug.style.left = `${startLeft}px`;
+        bug.style.top = `${startTop}px`;
+        bug.animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],{duration:280});
       }
     });
     sky.appendChild(bug);
