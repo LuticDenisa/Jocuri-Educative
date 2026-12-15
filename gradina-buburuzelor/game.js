@@ -52,7 +52,12 @@
         bug.remove(); questions[team][index] = makeExpression(); setTimeout(() => dropBug(team, index), 380);
       } else {
         showToast('Mai încearcă! 💪', false);
-        bug.animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],{duration:280});
+        const shake = bug.animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],{duration:280});
+        shake.onfinish = () => {
+          bug.remove();
+          questions[team][index] = makeExpression();
+          dropBug(team, index);
+        };
       }
     });
     sky.appendChild(bug);
