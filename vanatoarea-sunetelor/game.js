@@ -27,7 +27,8 @@
   }
   function render(team) {
     const data = rounds[team], root = $(`round-${team}`);
-    root.innerHTML = `<div class="prompt"><span class="letter-bubble">${data.letter}</span><span>Găsește imaginile care încep<br>cu sunetul acesta</span></div><div class="choices"></div>`;
+    root.innerHTML = `<div class="prompt"><span class="letter-bubble">${data.letter}</span><span class="prompt-copy"><span>Găsește imaginile care încep<br>cu sunetul acesta</span><button class="listen" type="button" aria-label="Ascultă sunetul ${data.letter}">🔊 <span>Ascultă sunetul</span></button></span></div><div class="choices"></div>`;
+    root.querySelector('.listen').addEventListener('click',()=>saySound(data.letter));
     const choices = root.querySelector('.choices');
     data.choices.forEach(item => {
       const card = document.createElement('button');
@@ -44,6 +45,18 @@
   function playSound(good) {
     if(muted)return;
     try { const C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.value=good?720:240;g.gain.setValueAtTime(.07,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.2);o.start();o.stop(c.currentTime+.2); } catch {}
+  }
+  function saySound(letter) {
+    if(!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)){
+      showToast('Vocea nu este disponibilă în acest browser.',false);return;
+    }
+    const examples={M:{sound:'Mmm',word:'măr'},S:{sound:'Ssss',word:'soare'},P:{sound:'P',word:'pește'},R:{sound:'Rrr',word:'rac'},C:{sound:'K',word:'cană'}};
+    const example=examples[letter];
+    const utterance=new SpeechSynthesisUtterance(`${example.sound}. ${example.word} începe cu sunetul ${example.sound}.`);
+    utterance.lang='ro-RO';utterance.rate=.78;utterance.pitch=1.08;
+    const roVoice=speechSynthesis.getVoices().find(voice=>voice.lang.toLowerCase().startsWith('ro'));
+    if(roVoice)utterance.voice=roVoice;
+    speechSynthesis.cancel();speechSynthesis.speak(utterance);
   }
   function choose(team,item,card) {
     const data=rounds[team];if(data.locked||card.classList.contains('found'))return;
