@@ -5,10 +5,10 @@
  */
 window.PHONICS_DATA = {
   letters: {
-    'A': {}, 'Ă': {}, 'Â': { mode: 'inside', hint: 'Litera Â apare în interiorul cuvintelor.' },
+    'A': {},
     'B': {}, 'C': {}, 'D': {}, 'E': {}, 'F': {}, 'G': {}, 'H': {}, 'I': {}, 'Î': {},
     'J': {}, 'K': { hint: 'Literă folosită mai ales în cuvinte împrumutate.' }, 'L': {}, 'M': {},
-    'N': {}, 'O': {}, 'P': {}, 'Q': { hint: 'Literă rară, întâlnită în cuvinte împrumutate.' }, 'R': {},
+    'N': {}, 'O': {}, 'P': {}, 'R': {},
     'S': {}, 'Ș': {}, 'T': {}, 'Ț': {}, 'U': {}, 'V': {},
     'W': { hint: 'Literă rară, întâlnită în cuvinte împrumutate.' },
     'X': { hint: 'Literă întâlnită adesea în cuvinte de origine străină.' },
@@ -16,8 +16,6 @@ window.PHONICS_DATA = {
   },
   words: [
     { word:'albină', letter:'A', sheet:1, cell:0 }, { word:'avion', letter:'A', sheet:5, cell:0 },
-    { word:'ăsta', letter:'Ă', sheet:1, cell:1 }, { word:'ăla', letter:'Ă', sheet:5, cell:1 },
-    { word:'pâine', letter:'Â', sheet:1, cell:2 }, { word:'câine', letter:'Â', sheet:5, cell:2 },
     { word:'balon', letter:'B', sheet:1, cell:3 }, { word:'broască', letter:'B', sheet:5, cell:3 },
     { word:'casă', letter:'C', sheet:1, cell:4 }, { word:'cană', letter:'C', sheet:5, cell:4 },
     { word:'dinozaur', letter:'D', sheet:1, cell:5 }, { word:'dovleac', letter:'D', sheet:5, cell:5 },
@@ -34,7 +32,6 @@ window.PHONICS_DATA = {
     { word:'nor', letter:'N', sheet:2, cell:0 }, { word:'nucă', letter:'N', sheet:2, cell:1 },
     { word:'oaie', letter:'O', sheet:2, cell:2 }, { word:'ochelari', letter:'O', sheet:2, cell:3 },
     { word:'pisică', letter:'P', sheet:2, cell:4 }, { word:'pește', letter:'P', sheet:2, cell:5 },
-    { word:'quinoa', letter:'Q', sheet:2, cell:6 }, { word:'quiche', letter:'Q', sheet:2, cell:7 },
     { word:'rac', letter:'R', sheet:2, cell:8 }, { word:'roată', letter:'R', sheet:2, cell:9 },
     { word:'soare', letter:'S', sheet:2, cell:10 }, { word:'sac', letter:'S', sheet:2, cell:11 },
     { word:'șarpe', letter:'Ș', sheet:2, cell:12 }, { word:'șapcă', letter:'Ș', sheet:2, cell:13 },

@@ -22,15 +22,13 @@
   }
   function render(team) {
     const round=rounds[team], info=catalog.letters[round.letter], root=$(`round-${team}`);
-    const instruction=info.mode==='inside'
-      ? 'Găsește imaginile în care auzi<br>litera aceasta în cuvânt'
-      : 'Găsește imaginile care încep<br>cu sunetul acesta';
+    const instruction='Găsește imaginile care încep<br>cu sunetul acesta';
     const note=info.hint?`<small class="letter-hint">${info.hint}</small>`:'';
     root.innerHTML=`<div class="prompt"><span class="letter-bubble">${round.letter}</span><span>${instruction}${note}</span></div><div class="choices"></div>`;
     const choices=root.querySelector('.choices');
     round.cards.forEach(item=>{
       const card=document.createElement('button');card.type='button';card.className='choice';
-      card.setAttribute('aria-label',`${item.word}, ${info.mode==='inside'?'conține':'începe cu'} litera ${round.letter}`);
+      card.setAttribute('aria-label',`${item.word}, începe cu litera ${round.letter}`);
       const sprite=document.createElement('span');sprite.className='sprite';
       sprite.style.backgroundImage=`url('assets/phonics-${item.sheet}.png')`;
       sprite.style.backgroundSize='400% 400%';

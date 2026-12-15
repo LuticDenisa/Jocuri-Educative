@@ -15,7 +15,7 @@ Portal simplu pentru găzduirea mai multor jocuri educative pe GitHub Pages.
     ├── README.md
     └── assets/
         └── meadow.png
-└── vanatoarea-sunetelor/ # Jocul pentru toate literele alfabetului
+└── vanatoarea-sunetelor/ # Jocul pentru 28 de litere
     ├── index.html
     ├── style.css
     ├── game.js
