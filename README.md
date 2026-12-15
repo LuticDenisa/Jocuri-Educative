@@ -15,13 +15,18 @@ Portal simplu pentru găzduirea mai multor jocuri educative pe GitHub Pages.
     ├── README.md
     └── assets/
         └── meadow.png
-└── vanatoarea-sunetelor/ # Jocul de recunoaștere a sunetului inițial
+└── vanatoarea-sunetelor/ # Jocul pentru toate literele alfabetului
     ├── index.html
     ├── style.css
     ├── game.js
+    ├── catalog.js
     ├── README.md
     └── assets/
-        └── phonics-objects.png
+        ├── phonics-1.png
+        ├── phonics-2.png
+        ├── phonics-3.png
+        ├── phonics-4.png
+        └── phonics-5.png
 ```
 
 ## Publicare pe GitHub Pages
