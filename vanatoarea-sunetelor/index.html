@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#fff0c8">
+  <title>Vânătoarea de sunete</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="home" href="../" aria-label="Înapoi la jocuri">⌂</a>
+      <div class="title"><span aria-hidden="true">🔤</span><div><h1>Vânătoarea de sunete</h1><p>Găsește imaginile care încep cu sunetul!</p></div></div>
+      <div class="controls"><button id="soundBtn" class="icon-btn" aria-label="Oprește sunetele">🔊</button><button id="newGame" class="new-game">↻ <span>Joc nou</span></button></div>
+    </header>
+    <section class="game-layout" aria-label="Joc pentru două echipe">
+      <section class="team-panel blue-panel" data-team="blue" aria-label="Echipa albastră">
+        <div class="team-head"><div class="team-name"><span class="team-dot"></span><div><strong>Echipa albastră</strong><small>Joacă în stânga</small></div></div><div class="score"><span>Puncte</span><b id="score-blue">0</b></div></div>
+        <div class="round-area" id="round-blue"></div>
+      </section>
+      <div class="divider"><span>VS</span></div>
+      <section class="team-panel pink-panel" data-team="pink" aria-label="Echipa roz">
+        <div class="team-head"><div class="team-name"><span class="team-dot"></span><div><strong>Echipa roz</strong><small>Joacă în dreapta</small></div></div><div class="score"><span>Puncte</span><b id="score-pink">0</b></div></div>
+        <div class="round-area" id="round-pink"></div>
+      </section>
+    </section>
+    <footer><span>🌟</span> Atinge toate imaginile care încep cu sunetul arătat <span>🌟</span></footer>
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
